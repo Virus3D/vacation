@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
@@ -25,6 +26,12 @@ final class Version20260928055927 extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
+        $platform = $this->connection->getDatabasePlatform();
+
+        if (!$platform instanceof SqlitePlatform) {
+            return;
+        }
+
         $this->addSql('ALTER TABLE employee ADD COLUMN termination_date DATE DEFAULT NULL');
     }// end up()
 
@@ -33,6 +40,12 @@ final class Version20260928055927 extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
+        $platform = $this->connection->getDatabasePlatform();
+
+        if (!$platform instanceof SQLitePlatform) {
+            return;
+        }
+
         $this->addSql(
             'CREATE TEMPORARY TABLE __temp__employee AS
             SELECT id, full_name, hire_date, base_vacation_days, additional_vacation_days, max_seniority_additional_days

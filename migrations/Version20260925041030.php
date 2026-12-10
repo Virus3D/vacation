@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
@@ -25,6 +26,12 @@ final class Version20260925041030 extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
+        $platform = $this->connection->getDatabasePlatform();
+
+        if (!$platform instanceof SQLitePlatform) {
+            return;
+        }
+
         $this->addSql(
             'CREATE TABLE non_accrual_period (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -45,6 +52,12 @@ final class Version20260925041030 extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
+        $platform = $this->connection->getDatabasePlatform();
+
+        if (!$platform instanceof SqlitePlatform) {
+            return;
+        }
+
         $this->addSql('DROP TABLE non_accrual_period');
     }// end down()
 }// end class
